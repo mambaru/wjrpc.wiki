@@ -1,4 +1,4 @@
-#### [wfc](home)::[jsonrpc](jsonrpc)::[incoming_holder](../blob/master/wfc/jsonrpc/incoming/incoming_holder.hpp)
+[<< Назад](home)
 
 Класс `incoming_holder` предназначен для парсинга jsonrpc-строки и десериализации конкретных полей (**id**, **params**,  **result**, **error**). Строка (`std::vector<char>`) с сериализованным jsonrpc-объектом отдается во владение (std::unique_ptr) объекта `incoming_holder`. Это перемещаемый, но не копируемый объект. Для десериализации используется пакет [wfc::json](json), который накладывает ряд ограничений на формат передаваемых данных. Кроме того не поддерживаются пакеты запросов (batch). 
 
@@ -78,3 +78,5 @@ TODO: Пример здесь, + ссылка на jsonrpc service
 | `clock_t::time_point time_point() const` | |
 | `data_ptr detach()` | Отвязывает входной буфер от объекта. Инициализированные итераторы сбрасываются |
 | `data_ptr acquire_params()` | |
+
+[<< Назад](home)
