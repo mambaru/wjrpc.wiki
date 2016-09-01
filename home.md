@@ -1,4 +1,4 @@
-## [wfc](../wikis/home)::[jsonrpc](../tree/master/wfc/jsonrpc)
+## JSON-RPC
 
 
 * [wjrpc::incoming_holder](wjrpc::incoming_holder)
