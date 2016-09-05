@@ -1,6 +1,6 @@
 [<< Назад](home)
 
-### [method](../blob/master/wjrpc/wjrpc/method/method.hpp)
+### [method](../blob/master/wjrpc/method/method.hpp)
 
 Предназначен для включения в список методов обработчика запросов [jsonrpc::handler](jsonrpc_handler). Предоставляет имя метода, обработчик входящих запросов, механизмы для отправки запросов и обработки ответов.
 
