@@ -1,4 +1,6 @@
-#### [wfc](home)::[jsonrpc](jsonrpc)::[method](../blob/master/wfc/jsonrpc/method/method.hpp)
+[<< Назад](home)
+
+### [method](../blob/master/wjrpc/wjrpc/method/method.hpp)
 
 Предназначен для включения в список методов обработчика запросов [jsonrpc::handler](jsonrpc_handler). Предоставляет имя метода, обработчик входящих запросов, механизмы для отправки запросов и обработки ответов.
 
@@ -193,3 +195,4 @@ void call(T& t, ResultPtr req, Callback callback) const
   * **result** - ответ `std::unique_ptr< JResult::target >` ( JResult::target - исходный тип запроса, заданный в json)
   * **err** - сообщение об ошибке
 
+[<< Назад](home)
