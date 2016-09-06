@@ -1,23 +1,46 @@
+## [incoming_holder](http://github.lan/cpp/wjrpc/blob/master/wjrpc/incoming/incoming_holder.hpp)
+
 [<< Назад](home)
+
 
 Определяемые типы:
 
-| тип | определение | описание |
-|------|----------------------|----------------|
-| `data_type` | `::wfc::io::data_type` ( `std::vector<char>` )             | Тип входных/выходных данных |
-| `data_ptr`    | `::wfc::io::data_ptr` ( `std::unique_ptr<data_type>` ) | Тип указателя  `data_type`         |
-| `iterator`      | `data_type::iterator`                                              | Тип итератор для `data_type`      |
-| `raw_t`        | `std::pair< iterator, iterator>`    | Пара итераторов   |
-| `clock_t`     | `std::chrono::high_resolution_clock clock_t` | Тип временной отметки |
+| Имя |  описание |
+|------|----------------|
+| `data_type` | `std::vector<char>` |
+| `data_ptr`  | `std::unique_ptr<data_type>` |
+| `iterator`      | `data_type::iterator`    |
+| `raw_t`        | `std::pair< iterator, iterator>`    |
+| `clock_t`     | `std::chrono::high_resolution_clock` |
 
-Методы инициализация и парсинга:  
+Методы инициализация и парсинг:  
 
 | Метод | описание |
 |------|----------------------|
-| `incoming_holder(data_ptr d)` | Конструктор (выбрасывает исключение )|
-| `operator bool ()` | `!empty()` объект инициализирован не нулевым указателем на входные данны |
-| `bool empty()` | Нулевой указатель на данные. Объект был инициализирован nullptr, был вызван метод detach либо перемещен |
-| `data_ptr parse(::wjson::json_error* e)` | Парсинг данных на json-валидность и инициализация объекта [incoming](../blob/master/wjson/wjson/incoming/incoming.hpp) ( набор пар итераторов для основных сущностей). Если в хвосте буфера есть данные (непробельные символы), то их возвращает копию, которой можно инициализировать новый объект `incoming_holder`. |
+| `incoming_holder(data_ptr d)` | Конструктор |
+| `operator bool ()` | Объект владеет ненулевым буфером успешно обработанным JSON-объектом |
+| `bool empty()` | Объект не владеет буфером с JSON объектом|
+| `data_ptr parse(::wjson::json_error* e)` | Парсинг и инициализация объекта. Обрабатывает первый JSON-объект в буфере и возвращает копию хвоста буфера , который можно передать новому экземпляру *incoming_holder* |
+
+Типичный вариант использования:
+```cpp
+data_ptr d;
+/// ....
+while ( d != nullptr )
+{
+  incoming_holder holder(std::move(d));
+  ::wjson::json_error e;
+  d = holder.parse(&e);
+  if ( !e && holder )
+  {
+     /// ....
+  }
+  else
+  {
+    /// error
+  }
+}
+```
 
 Методы проверки входного объекта. Вызывать имеет смысл только после парсинга, который прошел без ошибок.  Метод `is_valid` проверяет что это правильный jsonrpc объект. Определить тип объекта можно соответствующими функциями (`is_request`, `is_response`, `is_notify`, `is_error`)
 
