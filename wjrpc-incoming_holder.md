@@ -1,4 +1,4 @@
-## [incoming_holder](../master/wjrpc/incoming/incoming_holder.hpp)
+## [incoming_holder](../blob/master/wjrpc/incoming/incoming_holder.hpp)
 
 [<< Назад](home)
 
@@ -97,7 +97,7 @@ while ( d != nullptr )
 
 | Метод | описание |
 |------|----------------------|
-| `const incoming& get() const ` | Возвращает ссылку на объект [incoming](../master/wjrpc/incoming/incoming.hpp) |
+| `const incoming& get() const ` | Возвращает ссылку на объект [incoming](../blob/master/wjrpc/incoming/incoming.hpp) |
 | `clock_t::time_point time_point() const` | |
 | `data_ptr detach()` | Отвязывает входной буфер от объекта. Инициализированные итераторы сбрасываются |
 | `data_ptr acquire_params()` | |
