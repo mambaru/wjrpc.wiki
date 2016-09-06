@@ -2,6 +2,17 @@
 
 [<< Назад](home)
 
+Захватывает исходный буфер с JSON-RPC сообщением и осуществляет предварительный парсинг. Позволяет принимать решения без полной десериализации сообщения:
+
+* Тип запроса 
+ * Запрос (имеет id вызова)
+ * Ответ на запрос
+ * Уведомление
+ * Сообщение об ошибке
+* Имя метода (для запросов)
+* Идентификатор вызова (*id*)
+
+А так же вспомогательный функционал, для десериализации полей *params*, *result*, *error* и *id* в JSON-RPC сообщении. 
 
 Определяемые типы:
 
@@ -9,9 +20,9 @@
 |------|----------------|
 | `data_type` | `std::vector<char>` |
 | `data_ptr`  | `std::unique_ptr<data_type>` |
-| `iterator`      | `data_type::iterator`    |
-| `raw_t`        | `std::pair< iterator, iterator>`    |
-| `clock_t`     | `std::chrono::high_resolution_clock` |
+| `iterator`  | `data_type::iterator` |
+| `raw_t`     | `std::pair< iterator, iterator>` |
+| `clock_t`   | `std::chrono::high_resolution_clock` |
 
 Методы инициализация и парсинг:  
 
